@@ -1,0 +1,47 @@
+# ===================================
+# CONFIGURACIÓN DEL SERVIDOR
+# ===================================
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# ===================================
+# CONFIGURACIÓN DE SPRING
+# ===================================
+spring:
+  application:
+    name: productos-api
+
+  # ===================================
+  # CONFIGURACIÓN DE MYSQL
+  # ===================================
+  datasource:
+    url: jdbc:mysql://localhost:3306/productos_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # ===================================
+  # CONFIGURACIÓN DE JPA/HIBERNATE
+  # ===================================
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        use_sql_comments: true
+
+# ===================================
+# CONFIGURACIÓN DE LOGGING
+# ===================================
+logging:
+  level:
+    root: INFO
+    com.example.productosapi: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
